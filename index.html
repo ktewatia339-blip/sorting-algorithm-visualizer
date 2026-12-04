@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sorting Algorithm Visualizer</h1>
+      <p>Run three sorting algorithms on the same array and compare their value checks.</p>
+    </header>
+
+    <form id="controls" class="panel" novalidate>
+      <div class="field">
+        <label for="array">Input array</label>
+        <input id="array" type="text" value="4, 2, 4, 1, 2" spellcheck="false"
+          autocomplete="off" aria-describedby="input-help error">
+        <small id="input-help">Enter 1–24 comma-separated integers. Negative numbers and duplicates are allowed.</small>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div class="settings">
+        <div class="field">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+            <option value="bubble">Bubble Sort (early stopping)</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="selection">Selection Sort</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="speed">Step delay <output id="delay" for="speed">350 ms</output></label>
+          <input id="speed" type="range" min="50" max="1000" step="50" value="350">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="start" type="submit">Start</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="random" type="button">Generate random array</button>
+      </div>
+    </form>
+
+    <section class="panel visualization" aria-labelledby="visual-title">
+      <div class="visual-heading">
+        <h2 id="visual-title">Current array</h2>
+        <div class="counter">Comparisons <span id="count">0</span></div>
+      </div>
+      <ul id="tiles" class="tiles" aria-label="Array values"></ul>
+      <ul class="legend" aria-label="Tile states">
+        <li class="compare">Comparing</li>
+        <li class="change">Moved</li>
+        <li class="sorted">Sorted</li>
+      </ul>
+      <p id="status" role="status">Ready to sort.</p>
+      <p class="rule">Each check between two values adds one comparison, even when the check is false. This includes the final failed value comparison in Insertion Sort when it occurs. Index checks and moves add zero.</p>
+    </section>
+  </main>
+</body>
+</html>
